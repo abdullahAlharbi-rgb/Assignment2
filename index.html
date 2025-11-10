@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random User Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .user-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .user-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .user-info p {
+            margin: 8px 0;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .loading {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Random User Generator</h1>
+    
+    <div class="loading" id="loading">Loading...</div>
+    
+    <div class="user-card" id="userCard">
+        <img class="user-photo" id="userPhoto" src="" alt="User Photo">
+        <div class="user-info">
+            <p><strong>Name:</strong> <span id="userName"></span></p>
+            <p><strong>Email:</strong> <span id="userEmail"></span></p>
+            <p><strong>Phone:</strong> <span id="userPhone"></span></p>
+            <p><strong>Location:</strong> <span id="userLocation"></span></p>
+            <p><strong>Age:</strong> <span id="userAge"></span></p>
+        </div>
+    </div>
+
+    <button class="btn" onclick="fetchUser()">Generate New User</button>
+
+    <script>
+        function fetchUser() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('userCard').style.display = 'none';
+
+            fetch('https://randomuser.me/api/')
+                .then(response => response.json())
+                .then(data => {
+                    const user = data.results[0];
+                    
+                    document.getElementById('userPhoto').src = user.picture.large;
+                    document.getElementById('userName').textContent = user.name.first + ' ' + user.name.last;
+                    document.getElementById('userEmail').textContent = user.email;
+                    document.getElementById('userPhone').textContent = user.phone;
+                    document.getElementById('userLocation').textContent = user.location.city + ', ' + user.location.country;
+                    document.getElementById('userAge').textContent = user.dob.age;
+                    
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('userCard').style.display = 'block';
+                });
+        }
+
+        fetchUser();
+    </script>
+</body>
+</html>
